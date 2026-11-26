@@ -1,5 +1,12 @@
 # `./deploy` — command reference
 
+> **Where this runs now (2026-11):** a Debian Docker server, no longer the QNAP
+> NAS. Where this document says "NAS" or `qnet`, read *deploy server* and its LAN
+> macvlan; directories, addresses and network names did not change. SSH is on the
+> standard port, docker is `/usr/bin/docker`, and there is no Container Station.
+> QNAP-specific steps and measurements below are history. See
+> `homelab/server/README.md`.
+
 Run it **on the Mac**. Everything that touches the NAS goes over ssh, so you need the
 home LAN or the VPN.
 
@@ -194,7 +201,7 @@ from the same file (see its header comment and `./deploy apply`).
 | Var | Default | What |
 |---|---|---|
 | `NAS_SSH` | `admin@nas.local` | NAS host login |
-| `NAS_SSH_PORT` | `44` | QNAP's non-standard ssh port |
+| `NAS_SSH_PORT` | `22` | ssh port of the deploy server |
 | `APP_LAN_IP` | `10.0.0.2` | the **container's** IP on the qnet bridge — not the NAS host |
 | `APP_PORT` | `8000` | backend port |
 | `NAS_APP_DIR` | `/share/Container/family-calendar` | app directory on the NAS |
@@ -205,7 +212,7 @@ from the same file (see its header comment and `./deploy apply`).
 **Set up an ssh key** or every command will prompt, several times each:
 
 ```sh
-ssh-copy-id -p 44 admin@nas.local
+ssh-copy-id deploy@nas.local
 ```
 
 ---

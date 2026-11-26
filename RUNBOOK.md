@@ -1,5 +1,12 @@
 # Runbook — deploying and operating
 
+> **Where this runs now (2026-11):** a Debian Docker server, no longer the QNAP
+> NAS. Where this document says "NAS" or `qnet`, read *deploy server* and its LAN
+> macvlan; directories, addresses and network names did not change. SSH is on the
+> standard port, docker is `/usr/bin/docker`, and there is no Container Station.
+> QNAP-specific steps and measurements below are history. See
+> `homelab/server/README.md`.
+
 The day-to-day reference. Every `./deploy` command is documented in
 **[DEPLOY.md](DEPLOY.md)**; architecture in [ARCHITECTURE.md](ARCHITECTURE.md); HTTPS
 setup in [HOME_HTTPS_SETUP.md](HOME_HTTPS_SETUP.md).
@@ -60,7 +67,7 @@ Everything needing ssh only works on the **home LAN or the VPN**. Set up a key o
 or you'll retype the password on every step:
 
 ```sh
-ssh-copy-id -p 44 admin@nas.local
+ssh-copy-id deploy@nas.local
 ```
 
 ## Where things live

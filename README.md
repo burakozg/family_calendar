@@ -1,5 +1,12 @@
 # Family Calendar
 
+> **Where this runs now (2026-11):** a Debian Docker server, no longer the QNAP
+> NAS. Where this document says "NAS" or `qnet`, read *deploy server* and its LAN
+> macvlan; directories, addresses and network names did not change. SSH is on the
+> standard port, docker is `/usr/bin/docker`, and there is no Container Station.
+> QNAP-specific steps and measurements below are history. See
+> `homelab/server/README.md`.
+
 A self-hosted family calendar that syncs to a **Pimoroni Inky Frame 7" e-ink display** and is managed from any browser. It shows a rolling four-week calendar — the current week always on top — with per-person color-coded events, Swedish red days, and an AI-assisted weekly meal plan.
 
 Everything runs on a home server (a QNAP NAS in this deployment) inside a single Docker container. A battery-powered Pico 2 W pulls a pre-rendered payload from the server and draws it on the e-ink screen; web clients get live updates over Server-Sent Events.

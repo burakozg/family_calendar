@@ -1,5 +1,12 @@
 # Home HTTPS setup — the relay app's "AI content" tab
 
+> **Where this runs now (2026-11):** a Debian Docker server, no longer the QNAP
+> NAS. Where this document says "NAS" or `qnet`, read *deploy server* and its LAN
+> macvlan; directories, addresses and network names did not change. SSH is on the
+> standard port, docker is `/usr/bin/docker`, and there is no Container Station.
+> QNAP-specific steps and measurements below are history. See
+> `homelab/server/README.md`.
+
 The relay phone app has an **AI content** tab that embeds the full home app
 (`mobile.html`) in an iframe whenever the phone is on the home network — that's
 where AI meal planning and the reviewed photo-scan flow live. For the embed to
