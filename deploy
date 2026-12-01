@@ -96,6 +96,17 @@ deploy_ship() {
 
   echo "→ Verifying …"
   deploy_sync_check || die "Source still differs after the push — that shouldn't happen."
+
+  # The source is bind-mounted, so the image carries no revision label. Record
+  # which commit was shipped, for the homelab status page ("-dirty" = the tree
+  # had uncommitted changes, the same convention as nas_build_labels).
+  local rev revfile
+  rev="$(git rev-parse HEAD)" && { git diff --quiet HEAD || rev="${rev}-dirty"; }
+  revfile="$(mktemp)"
+  printf '%s\n' "$rev" > "$revfile"
+  nas_put "$revfile" "${NAS_APP_DIR}/REVISION" 644
+  rm -f "$revfile"
+  echo "  ✓ revision ${rev:0:8} recorded."
 }
 
 # ── render ────────────────────────────────────────────────────────────────────
