@@ -20,7 +20,7 @@
 # (see homelab-auth/README.md). Everything else this domain serves (mobile.html,
 # display.html, recipes.html, and the API they share) stays exactly as open as
 # it always was; only the admin console moved behind a real login, reachable
-# at http://family-calendar.servers.zou/admin.html (LAN-only, via Traefik) —
+# at http://family-calendar.homelab.example.com/admin.html (LAN-only, via Traefik) —
 # leaving it reachable here too would make that gate pointless, since anyone
 # on the LAN could just keep using this hostname instead. 404, not a redirect
 # to the gated URL: this domain resolves publicly (see above), and a redirect

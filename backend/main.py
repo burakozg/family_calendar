@@ -97,7 +97,7 @@ ALLOWED_HOSTS = {h.strip().lower()
 # regardless of the reverse-proxy login in front of ADMIN_HOST. Not read from
 # ALLOWED_HOSTS itself: that set can grow (e.g. a new DuckDNS-style hostname)
 # without ever meaning "and also serve admin.html there."
-ADMIN_HOST = os.getenv("ADMIN_HOST", "family-calendar.servers.zou").strip().lower()
+ADMIN_HOST = os.getenv("ADMIN_HOST", "family-calendar.homelab.example.com").strip().lower()
 
 # When set (the relay app's origin, e.g. https://family-shopping-relay.fly.dev),
 # the relay app's "AI content" tab may embed this backend in an iframe; every

@@ -96,7 +96,7 @@ services:
     # would otherwise still be reachable unauthenticated by IP, same as
     # before this migration. main.py now additionally refuses to serve
     # admin.html unless the Host header is exactly
-    # family-calendar.servers.zou — the one path Traefik's forwardAuth
+    # family-calendar.homelab.example.com — the one path Traefik's forwardAuth
     # actually gates. Every other route (display-data included) is
     # unaffected and stays reachable by IP exactly as it always was.
     networks:

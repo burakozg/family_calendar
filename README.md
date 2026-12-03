@@ -173,7 +173,7 @@ Caddy's `:443` can't collide with the QTS web UI. Both containers *also*
 join `homelab-internal`, a plain bridge shared with Traefik and this
 project's own Caddy proxy via `docker network connect` — that's how Caddy
 reaches the backend (`BACKEND_ADDR=family-calendar:$APP_PORT`, by container
-name, not the qnet IP) and how the `family-calendar.servers.zou` login-gated
+name, not the qnet IP) and how the `family-calendar.homelab.example.com` login-gated
 route reaches it too; see the sibling `homelab-auth` project for why. One
 `./deploy` covers both qnet-side containers. The proxy's own `Dockerfile` /
 `Caddyfile` / `.env` live outside the synced tree and are shipped by
@@ -317,7 +317,7 @@ is documented in `HOME_HTTPS_SETUP.md`, together with `EMBED_ORIGIN`, which
 allows that one origin to iframe this app).
 
 `admin.html` is the one exception: it's served only when the request's Host
-header exactly matches `ADMIN_HOST` (default `family-calendar.servers.zou`;
+header exactly matches `ADMIN_HOST` (default `family-calendar.homelab.example.com`;
 set via env, same shape as `ALLOWED_HOSTS` above) — every other Host,
 including a raw IP that `ALLOWED_HOSTS` would otherwise permit, gets a 404 as
 if the file didn't exist. This exists to sit behind a central login (see the sibling `homelab-auth`
